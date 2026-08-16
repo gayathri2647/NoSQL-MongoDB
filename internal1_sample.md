@@ -414,12 +414,18 @@ db.movies.aggregate([
 ```
 
 
-// =====================================================
-// 8. TRAVEL MANAGEMENT SYSTEM
-// =====================================================
+---
 
+## 8. Travel Management System
+
+### Database Setup
+```javascript
 use TravelDB
+```
 
+### Insert Tourist Records
+Insert multiple tourist documents with ID, name, destination, age, country, and package cost.
+```javascript
 db.tourists.insertMany([
   {touristId:1,name:"Arun",destination:"Goa",age:25,country:"India",packageCost:25000},
   {touristId:2,name:"Priya",destination:"Goa",age:28,country:"India",packageCost:30000},
@@ -428,31 +434,56 @@ db.tourists.insertMany([
   {touristId:5,name:"John",destination:"Dubai",age:35,country:"USA",packageCost:75000},
   {touristId:6,name:"Kiran",destination:"Dubai",age:32,country:"India",packageCost:85000}
 ])
+```
 
+### Retrieve All Tourists
+```javascript
 db.tourists.find()
+```
 
+### Filter Tourists by Destination
+Find all tourists going to Goa.
+```javascript
 db.tourists.find({destination:"Goa"})
+```
 
+### Update Tourist Package Cost
+Update package cost for a specific tourist by tourist ID.
+```javascript
 db.tourists.updateOne(
   {touristId:1},
   {$set:{packageCost:27000}}
 )
+```
 
+### Delete Tourist Record
+```javascript
 db.tourists.deleteOne({touristId:6})
+```
 
+### Aggregation: Average Package Cost by Destination
+Calculate average package cost per destination and sort in descending order.
+```javascript
 db.tourists.aggregate([
   {$group:{_id:"$destination",averageCost:{$avg:"$packageCost"}}},
   {$project:{_id:0,destination:"$_id",averageCost:1}},
   {$sort:{averageCost:-1}}
 ])
+```
 
 
-// =====================================================
-// 9. HOTEL BOOKING MANAGEMENT SYSTEM
-// =====================================================
+---
 
+## 9. Hotel Booking Management System
+
+### Database Setup
+```javascript
 use HotelDB
+```
 
+### Insert Booking Records
+Insert multiple booking documents with ID, customer name, hotel, room type, nights, and amount.
+```javascript
 db.bookings.insertMany([
   {bookingId:1,customerName:"Arun",hotel:"Hotel A",roomType:"Deluxe",nights:3,amount:15000},
   {bookingId:2,customerName:"Priya",hotel:"Hotel B",roomType:"Suite",nights:2,amount:20000},
@@ -461,32 +492,57 @@ db.bookings.insertMany([
   {bookingId:5,customerName:"Kiran",hotel:"Hotel B",roomType:"Suite",nights:3,amount:30000},
   {bookingId:6,customerName:"Meena",hotel:"Hotel A",roomType:"Suite",nights:2,amount:18000}
 ])
+```
 
+### Retrieve All Bookings
+```javascript
 db.bookings.find()
+```
 
+### Filter Bookings by Hotel
+Find all bookings for a specific hotel (Hotel A).
+```javascript
 db.bookings.find({hotel:"Hotel A"})
+```
 
+### Update Booking Amount
+Update amount for a specific booking by booking ID.
+```javascript
 db.bookings.updateOne(
   {bookingId:1},
   {$set:{amount:16000}}
 )
+```
 
+### Delete Booking Record
+```javascript
 db.bookings.deleteOne({bookingId:6})
+```
 
+### Aggregation: Top 5 Hotels by Total Revenue
+Calculate total revenue per hotel, sort in descending order, and limit to top 5.
+```javascript
 db.bookings.aggregate([
   {$group:{_id:"$hotel",totalRevenue:{$sum:"$amount"}}},
   {$project:{_id:0,hotel:"$_id",totalRevenue:1}},
   {$sort:{totalRevenue:-1}},
   {$limit:5}
 ])
+```
 
 
-// =====================================================
-// 10. ECOMMERCE MANAGEMENT SYSTEM
-// =====================================================
+---
 
+## 10. Ecommerce Management System
+
+### Database Setup
+```javascript
 use EcommerceDB
+```
 
+### Insert Order Records
+Insert multiple order documents with ID, customer, product, category, quantity, price, and order date.
+```javascript
 db.orders.insertMany([
   {orderId:1,customer:"Arun",product:"Laptop",category:"Electronics",quantity:1,price:55000,orderDate:"2026-08-01"},
   {orderId:2,customer:"Priya",product:"Mobile",category:"Electronics",quantity:2,price:25000,orderDate:"2026-08-02"},
@@ -495,18 +551,36 @@ db.orders.insertMany([
   {orderId:5,customer:"Kiran",product:"Headphones",category:"Electronics",quantity:3,price:4000,orderDate:"2026-08-05"},
   {orderId:6,customer:"Meena",product:"Bag",category:"Fashion",quantity:2,price:2500,orderDate:"2026-08-06"}
 ])
+```
 
+### Retrieve All Orders
+```javascript
 db.orders.find()
+```
 
+### Filter Orders by Category
+Find all orders in Electronics category.
+```javascript
 db.orders.find({category:"Electronics"})
+```
 
+### Update Order Quantity
+Update quantity for a specific order by order ID.
+```javascript
 db.orders.updateOne(
   {orderId:1},
   {$set:{quantity:2}}
 )
+```
 
+### Delete Order Record
+```javascript
 db.orders.deleteOne({orderId:6})
+```
 
+### Aggregation: Average Order Value by Category
+Calculate order value (quantity × price), then compute average order value per category.
+```javascript
 db.orders.aggregate([
   {$project:{
     category:1,
@@ -522,14 +596,21 @@ db.orders.aggregate([
     averageOrderValue:1
   }}
 ])
+```
 
 
-// =====================================================
-// 11. SPORTS MANAGEMENT SYSTEM
-// =====================================================
+---
 
+## 11. Sports Management System
+
+### Database Setup
+```javascript
 use SportsDB
+```
 
+### Insert Player Records
+Insert multiple player documents with name, team, sport, age, matches, runs/goals, and country.
+```javascript
 db.players.insertMany([
   {playerName:"Virat",team:"India",sport:"Cricket",age:35,matches:100,runsGoals:8500,country:"India"},
   {playerName:"Rohit",team:"India",sport:"Cricket",age:37,matches:90,runsGoals:7000,country:"India"},
@@ -538,18 +619,36 @@ db.players.insertMany([
   {playerName:"Root",team:"England",sport:"Cricket",age:33,matches:80,runsGoals:6800,country:"England"},
   {playerName:"Buttler",team:"England",sport:"Cricket",age:34,matches:75,runsGoals:5000,country:"England"}
 ])
+```
 
+### Retrieve All Players
+```javascript
 db.players.find()
+```
 
+### Filter Players by Team
+Find all players in India team.
+```javascript
 db.players.find({team:"India"})
+```
 
+### Update Player Runs/Goals
+Update runs/goals for a specific player by name.
+```javascript
 db.players.updateOne(
   {playerName:"Virat"},
   {$set:{runsGoals:8700}}
 )
+```
 
+### Delete Player Record
+```javascript
 db.players.deleteOne({playerName:"Buttler"})
+```
 
+### Aggregation: Top 3 Teams by Average Performance
+Calculate average performance (runs/goals) per team, sort in descending order, and limit to top 3.
+```javascript
 db.players.aggregate([
   {$group:{
     _id:"$team",
@@ -563,14 +662,21 @@ db.players.aggregate([
   {$sort:{averagePerformance:-1}},
   {$limit:3}
 ])
+```
 
 
-// =====================================================
-// 12. SCHOOL MANAGEMENT SYSTEM
-// =====================================================
+---
 
+## 12. School Management System
+
+### Database Setup
+```javascript
 use SchoolDB
+```
 
+### Insert Student Records
+Insert multiple student documents with ID, name, age, grade, and enrolled courses array.
+```javascript
 db.students.insertMany([
   {
     studentId:1,
@@ -601,18 +707,36 @@ db.students.insertMany([
     enrolledCourses:["Maths","Science"]
   }
 ])
+```
 
+### Retrieve All Students
+```javascript
 db.students.find()
+```
 
+### Filter Students by Grade
+Find all students in grade 10.
+```javascript
 db.students.find({grade:10})
+```
 
+### Add Course to Student's Enrollment
+Use `$push` operator to add a course to a student's enrolled courses array.
+```javascript
 db.students.updateOne(
   {studentId:1},
   {$push:{enrolledCourses:"Computer Science"}}
 )
+```
 
+### Delete Student Record
+```javascript
 db.students.deleteOne({studentId:4})
+```
 
+### Aggregation: Unwind Student Courses
+Deconstruct the enrolledCourses array to create a document for each course per student.
+```javascript
 db.students.aggregate([
   {$unwind:"$enrolledCourses"},
   {$project:{
@@ -622,7 +746,11 @@ db.students.aggregate([
     course:"$enrolledCourses"
   }}
 ])
+```
 
+### Aggregation: Student Count per Course
+Unwind courses, group by course name, and count students enrolled in each course.
+```javascript
 db.students.aggregate([
   {$unwind:"$enrolledCourses"},
   {$group:{
@@ -636,3 +764,4 @@ db.students.aggregate([
   }},
   {$sort:{studentCount:-1}}
 ])
+```
